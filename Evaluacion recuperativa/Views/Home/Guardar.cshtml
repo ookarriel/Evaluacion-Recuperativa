@@ -1,0 +1,67 @@
+﻿@{
+    ViewBag.Title = "Registro de Entradas";
+}
+
+<div class="card shadow-sm max-w-md mx-auto">
+    <div class="card-header bg-primary text-white">
+        <h2 class="h4 mb-0">Registro de Entradas</h2>
+    </div>
+    <div class="card-body">
+
+        <!-- Mensaje de confirmación -->
+        @if (ViewBag.MensajeExito != null)
+        {
+            <div class="alert alert-success">
+                @ViewBag.MensajeExito
+            </div>
+        }
+
+        <form action="/Home/Guardar" method="post">
+            <div class="mb-3">
+                <label class="form-label">RUT Asistente:</label>
+                <input type="text" name="rut" class="form-control" required pattern=".*\S+.*" title="No puede estar vacío" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Nombre Completo:</label>
+                <input type="text" name="nombre" class="form-control" required pattern=".*\S+.*" />
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Teléfono:</label>
+                    <input type="text" name="telefono" class="form-control" required pattern=".*\S+.*" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email:</label>
+                    <input type="email" name="email" class="form-control" required pattern=".*\S+.*" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Ciudad:</label>
+                <input type="text" name="ciudad" class="form-control" required pattern=".*\S+.*" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Tipo de Entrada:</label>
+                <select name="tipoEntrada" class="form-select" required>
+                    <option value="">-- Seleccione una opción --</option>
+                    <option value="G">General ($25.000)</option>
+                    <option value="V">VIP ($55.000)</option>
+                    <option value="P">Premium ($90.000)</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Observaciones:</label>
+                <textarea name="observaciones" class="form-control" rows="3" required pattern=".*\S+.*"></textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">Confirmar Reserva</button>
+                <button type="reset" class="btn btn-secondary">Limpiar Formulario</button>
+            </div>
+        </form>
+    </div>
+</div>
